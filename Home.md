@@ -30,6 +30,22 @@ If you do this, you will have to manually Acquire and Relinquish sticks in accor
 Note that this setting only limits one script from operating one stick at a time.   
 Multiple scripts using this library, running all at the same time, with this option on - would each be able to control one stick.
 
+#Useful Variables
+The following variables are provided on the Interface object for convenience, as follows:
+
+###AxisNames
+Lookup for axis number to axis name.  
+eg `vJoyInterface.AxisNames[1]` is "X"
+
+###AxisIndex
+HID Descriptor definitions for the various axes.   
+eg `vJoyInterface.AxisIndex[1] (X Axis)` is 0x30
+
+###AxisAssoc
+As per AxisIndex, but an assosiative array   
+eg `vJoyInterface.AxisAssoc["x"]` is 0x30
+
+
 #Commands
 
 ##Base vJoy SDK commands
@@ -47,13 +63,7 @@ They can be accessed via the Devices[] collection - for example to call the `IsA
 vJoyInterface.Devices[1].IsAvailable()
 ```
 
-
-
-Most Commands are identical to the vJoy SDK documentation.
-
-##Additions
-
-####SetAxisByIndex
+###SetAxisByIndex
 Set Axis by Index number.  
 eg x = 1, y = 2, z = 3, rx = 4.  
 *Automatically acquires the device if not acquired.*
@@ -66,7 +76,7 @@ Example: Set Device 1, axis 2 (Y) to full value
 vJoyInterface.Devices[1].SetAxisByIndex(32768, 2)
 ```
 
-####SetAxisByName
+###SetAxisByName
 Sets the Axis by Name   
 eg "x", "y", "z", "rx"   
 ```
@@ -78,7 +88,7 @@ Example: Set Device 1, Y axis to full value
 vJoyInterface.Devices[1].SetAxisByName(32768, "y")
 ```
 
-####GetStatusName
+###GetStatusName
 Converts Status to human readable form
 ```
 GetStatusName()
@@ -88,7 +98,7 @@ Example:
 result := vJoyInterface.Devices[1].GetStatusName()
 ```
 
-####IsAvailable
+###IsAvailable
 Is this device available to be Acquired?
 ```
 IsAvailable()
