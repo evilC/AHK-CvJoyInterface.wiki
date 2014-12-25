@@ -55,6 +55,8 @@ eg `vJoyInterface.AxisAssoc["x"]` is 0x30
 All of these are available via the base Interface object.  
 eg:`vJoyInterface.vJoyEnabled()`
 
+Please download the SDK from the vJoy site and view the readme for full information on these commands.
+
 ##Additional Device-Based commands.
 Within the Interface object, there are 16 **Device Objects**, each corresponding to one of the 16 possible vJoy sticks.  
 These 16 objects always exist, even if the corresponding vJoy stick does not exist.
