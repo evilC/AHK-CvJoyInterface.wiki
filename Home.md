@@ -17,6 +17,7 @@ if (vJoyInterface.vJoyEnabled()){
 ```
 You are now ready to rock!
 
+---
 #Settings
 ###SingleStickMode
 By Default, SingleStickMode is On.  
@@ -29,6 +30,8 @@ If you do this, you will have to manually Acquire and Relinquish sticks in accor
 
 Note that this setting only limits one script from operating one stick at a time.   
 Multiple scripts using this library, running all at the same time, with this option on - would each be able to control one stick.
+
+---
 
 #Useful Variables
 The following variables are provided on the Interface object for convenience, as follows:
@@ -45,15 +48,12 @@ eg `vJoyInterface.AxisIndex[1] (X Axis)` is 0x30
 As per AxisIndex, but an assosiative array   
 eg `vJoyInterface.AxisAssoc["x"]` is 0x30
 
-
+---
 #Commands
 
 ##Base vJoy SDK commands
 All of these are available via the base Interface object.  
-eg:
-```
-vJoyInterface.vJoyEnabled()
-```
+eg:`vJoyInterface.vJoyEnabled()`
 
 ##Additional Device-Based commands.
 Within the Interface object, there are 16 **Device Objects**, each corresponding to one of the 16 possible vJoy sticks.  
@@ -64,8 +64,7 @@ vJoyInterface.Devices[1].IsAvailable()
 ```
 
 ###SetAxisByIndex
-Set Axis by Index number.  
-eg x = 1, y = 2, z = 3, rx = 4.  
+Set Axis by Index number (eg x = 1, y = 2, z = 3, rx = 4)   
 *Automatically acquires the device if not acquired.*
 ```
 SetAxisByIndex(value, index)
@@ -77,8 +76,7 @@ vJoyInterface.Devices[1].SetAxisByIndex(32768, 2)
 ```
 
 ###SetAxisByName
-Sets the Axis by Name   
-eg "x", "y", "z", "rx"   
+Sets the Axis by Name (eg "x", "y", "z", "rx")   
 ```
 SetAxisByName(value, name)
 value (float):  New value for axis (0...32768)
@@ -103,5 +101,8 @@ Is this device available to be Acquired?
 ```
 IsAvailable()
 Returns 1 or 0
+
+Example:
+result := vJoyInterface.Devices[1].IsAvailable()
 ```
 
