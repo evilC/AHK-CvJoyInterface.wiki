@@ -31,6 +31,24 @@ Note that this setting only limits one script from operating one stick at a time
 Multiple scripts using this library, running all at the same time, with this option on - would each be able to control one stick.
 
 #Commands
+
+##Base vJoy SDK commands
+All of these are available via the base Interface object.  
+eg:
+```
+vJoyInterface.vJoyEnabled()
+```
+
+##Additional Device-Based commands.
+Within the Interface object, there are 16 **Device Objects**, each corresponding to one of the 16 possible vJoy sticks.  
+These 16 objects always exist, even if the corresponding vJoy stick does not exist.
+They can be accessed via the Devices[] collection - for example to call the `IsAvailable()` method of device 1, you could use:
+```
+vJoyInterface.Devices[1].IsAvailable()
+```
+
+
+
 Most Commands are identical to the vJoy SDK documentation.
 
 ##Additions
@@ -43,6 +61,9 @@ eg x = 1, y = 2, z = 3, rx = 4.
 SetAxisByIndex(value, index)
 value (float):  New value for axis (0...32768)
 index (int):    Number of Axis to set.
+
+Example: Set Device 1, axis 2 (Y) to full value
+vJoyInterface.Devices[1].SetAxisByIndex(32768, 2)
 ```
 
 ####SetAxisByName
@@ -52,6 +73,9 @@ eg "x", "y", "z", "rx"
 SetAxisByName(value, name)
 value (float):  New value for axis (0...32768)
 name (string):  Name of Axis to set.
+
+Example: Set Device 1, Y axis to full value
+vJoyInterface.Devices[1].SetAxisByName(32768, "y")
 ```
 
 ####GetStatusName
@@ -59,6 +83,9 @@ Converts Status to human readable form
 ```
 GetStatusName()
 Returns: "OWN", "FREE", "BUSY", "MISS" or "????"
+
+Example:
+result := vJoyInterface.Devices[1].GetStatusName()
 ```
 
 ####IsAvailable
