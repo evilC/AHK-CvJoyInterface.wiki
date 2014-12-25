@@ -36,6 +36,25 @@ Multiple scripts using this library, running all at the same time, with this opt
 #Useful Variables
 The following variables are provided on the Interface object for convenience, as follows:
 
+###LibraryLoaded
+After instantiation, tells you if all went OK loading the DLL.
+```
+vJoyInterface := new CvJoyInterface()
+if (vJoyInterface.LibraryLoaded){
+    ...
+}
+```
+
+###LoadLibraryLog
+If Library loading did not go OK, get a log from this var to display to the user.
+```
+vJoyInterface := new CvJoyInterface()
+if (vJoyInterface.LibraryLoaded){
+    msgbox % vJoyInterface.LoadLibraryLog
+    ExitApp
+}
+```
+
 ###AxisNames
 Lookup for axis number to axis name.  
 eg `vJoyInterface.AxisNames[1]` is "X"
