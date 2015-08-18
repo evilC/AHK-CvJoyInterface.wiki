@@ -74,7 +74,7 @@ eg `vJoyInterface.AxisAssoc["x"]` is 0x30
 All of these are available via the base Interface object.  
 eg:`vJoyInterface.vJoyEnabled()`
 
-Please see the SDK readme [here](http://vjoystick.sourceforge.net/site/includes/SDK_ReadMe.pdf).
+Please see the vJoy SDK readme [here](http://vjoystick.sourceforge.net/site/includes/SDK_ReadMe.pdf), look in the `Interface Function Reference` section.
 
 ##Additional Device-Based commands.
 Within the Interface object, there are 16 **Device Objects**, each corresponding to one of the 16 possible vJoy sticks.  
@@ -126,4 +126,3 @@ Returns 1 or 0
 Example:
 result := vJoyInterface.Devices[1].IsAvailable()
 ```
-
