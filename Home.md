@@ -1,7 +1,7 @@
 # Setting up
 Include the library.
 ```
-# include <CvJoyInterface>
+#include <CvJoyInterface>
 ```
 
 Instantiate the class.
